@@ -1,0 +1,11 @@
+# Secrets — never commit
+.dev.vars
+.wrangler/
+*.key
+api*.txt
+.env
+# Build / deps
+node_modules/
+
+# Surowe, niezamazane screeny — NIGDY na GitHub
+docs/screens/raw/

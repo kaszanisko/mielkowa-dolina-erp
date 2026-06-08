@@ -1,0 +1,25 @@
+name = "md-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+# KV namespace dla rate-limitingu AI per tenant per dzień.
+# Utwórz przez: npx wrangler kv:namespace create RATE_LIMIT
+# Komenda zwróci ID — wklej je poniżej w pole id.
+[[kv_namespaces]]
+binding = "KV"
+id = "WPISZ_ID_NAMESPACE_KV_TUTAJ"
+
+# Sekrety (ustawiane osobno, NIE w tym pliku):
+#   npx wrangler secret put OPENROUTER_KEY
+#   npx wrangler secret put TENANTS_JSON
+#
+# Przykładowy format TENANTS_JSON:
+# {
+#   "klient1": {
+#     "nazwa": "Serowarnia Kowalski",
+#     "webhook": "https://script.google.com/macros/s/AKfyc.../exec",
+#     "aktywny": true,
+#     "rate_limit_ai": 100
+#   },
+#   "klient2": { ... }
+# }
